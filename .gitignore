@@ -1,0 +1,36 @@
+# Build artifacts
+build/
+*.exe
+*.dll
+*.pdb
+*.ilk
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE files
+.vs/
+.vscode/
+*.suo
+*.user
+bin/
+obj/
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# Logs and temp files
+*.log
+*.tmp
+
+# Sensitive data
+*_key_*.dat
+*_log_*.json
+*_credentials.json
+_stolen_creds_*/

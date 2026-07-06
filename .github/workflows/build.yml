@@ -1,0 +1,30 @@
+name: Build RaaS Executables
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Mono
+        run: |
+          sudo apt update
+          sudo apt install -y mono-mcs
+
+      - name: Build
+        run: |
+          chmod +x tools/build.sh
+          ./tools/build.sh
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: M1CYBER-RaaS-binaries
+          path: build/*.exe
